@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Syne"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
@@ -23,15 +24,15 @@ export default {
       },
       boxShadow: {
         glass:
-          '0 12px 40px -12px rgba(79, 70, 229, 0.14), 0 4px 16px -4px rgba(34, 211, 238, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92)',
+          '0 14px 38px -12px rgba(79, 70, 229, 0.14), 0 6px 18px -6px rgba(34, 211, 238, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 0 rgba(167, 139, 250, 0.28)',
         'glass-hover':
-          '0 20px 50px -12px rgba(139, 92, 246, 0.22), 0 8px 24px -6px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98)',
-        orb: '0 20px 45px -10px rgba(56, 189, 248, 0.35), inset 0 4px 12px rgba(255, 255, 255, 0.85)',
+          '0 22px 54px -14px rgba(109, 40, 217, 0.2), 0 10px 28px -6px rgba(34, 211, 238, 0.24), inset 0 1px 0 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 0 rgba(34, 211, 238, 0.35)',
+        orb: '0 22px 48px -12px rgba(56, 189, 248, 0.36), inset 0 5px 14px rgba(255, 255, 255, 0.9), inset 0 -4px 10px rgba(167, 139, 250, 0.35)',
       },
       animation: {
         'float-slow': 'floatSlow 9s ease-in-out infinite',
-        'float-slower': 'floatSlower 13s ease-in-out infinite',
-        shimmer: 'shimmerSweep 5s ease-in-out infinite',
+        'float-slower': 'floatSlower 14s ease-in-out infinite',
+        shimmer: 'shimmerSweep 4.8s ease-in-out infinite',
       },
       keyframes: {
         floatSlow: {
@@ -43,8 +44,8 @@ export default {
           '50%': { transform: 'translate3d(14px, 16px, 0) rotate(3deg)' },
         },
         shimmerSweep: {
-          '0%': { transform: 'translateX(-120%) skewX(-18deg)' },
-          '50%, 100%': { transform: 'translateX(220%) skewX(-18deg)' },
+          '0%': { transform: 'translateX(-140%) skewX(-20deg)' },
+          '55%, 100%': { transform: 'translateX(240%) skewX(-20deg)' },
         },
       },
     },

@@ -108,18 +108,18 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
             transition={{ duration: 0.22, ease: 'easeOut' }}
             role="dialog"
             aria-label="PiyushAI Portfolio Assistant"
-            className="aero-glass-strong flex h-[30rem] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-3xl"
+            className="aero-glass-strong flex h-[30rem] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-[2rem]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/80 bg-gradient-to-r from-violet-500/15 via-indigo-400/10 to-cyan-400/20 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-white/85 bg-gradient-to-r from-violet-500/15 via-indigo-400/10 to-cyan-400/20 px-4 py-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="aero-pill-primary flex h-9 w-9 items-center justify-center rounded-xl text-white">
+                <span className="aero-pill-primary flex h-9 w-9 items-center justify-center rounded-full text-white">
                   <Bot className="h-4 w-4" />
                 </span>
                 <div>
-                  <div className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                  <div className="font-display flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
                     PiyushAI
-                    <span className="inline-flex h-2 w-2 rounded-full bg-cyan-500" />
+                    <span className="inline-flex h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_6px_rgba(34,211,238,0.85)]" />
                   </div>
                   <div className="font-mono text-[10px] text-slate-600">
                     Portfolio &amp; Recruiter Assistant
@@ -130,7 +130,7 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close PiyushAI chat"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/80 bg-white/75 text-slate-700 transition hover:bg-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/85 bg-white/80 text-slate-700 transition hover:bg-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -149,7 +149,7 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
                       className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                         isUser
                           ? 'aero-pill-primary text-white'
-                          : 'border border-white/90 bg-white/85 text-slate-700'
+                          : 'aero-glass text-slate-700'
                       }`}
                     >
                       {isUser ? <p>{msg.content}</p> : <FormattedMessage text={msg.content} />}
@@ -160,7 +160,7 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
 
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="inline-flex items-center gap-2 rounded-2xl border border-white/90 bg-white/85 px-3.5 py-2 text-xs text-slate-600">
+                  <div className="aero-glass inline-flex items-center gap-2 rounded-2xl px-3.5 py-2 text-xs text-slate-600">
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-600" />
                     Thinking...
                   </div>
@@ -169,14 +169,14 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
             </div>
 
             {/* Quick Prompt Chips */}
-            <div className="flex gap-1.5 overflow-x-auto border-t border-white/70 bg-white/40 px-3 py-2">
+            <div className="flex gap-1.5 overflow-x-auto border-t border-white/75 bg-white/45 px-3 py-2">
               {CHATBOT_SUGGESTIONS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => handleSend(prompt)}
                   disabled={isLoading}
-                  className="shrink-0 rounded-full border border-white/90 bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-indigo-800 shadow-sm transition hover:bg-cyan-50"
+                  className="shrink-0 rounded-full border border-white/95 bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-indigo-800 shadow-sm transition hover:bg-cyan-50"
                 >
                   {prompt}
                 </button>
@@ -189,20 +189,20 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
                 e.preventDefault();
                 handleSend();
               }}
-              className="flex items-center gap-2 border-t border-white/80 bg-white/70 p-3"
+              className="flex items-center gap-2 border-t border-white/85 bg-white/75 p-3"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about projects, skills, or hiring..."
-                className="flex-1 rounded-xl border border-white bg-white/90 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-200/70"
+                className="flex-1 rounded-full border border-white bg-white/90 px-4 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300/60"
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
                 aria-label="Send message to PiyushAI"
-                className="aero-pill-primary inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white transition hover:scale-105 disabled:opacity-50"
+                className="aero-pill-primary inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition hover:scale-105 disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -218,7 +218,7 @@ export default function PortfolioChatbot({ isOpen, onToggle, onClose }) {
         aria-label={isOpen ? 'Minimize PiyushAI chat' : 'Open PiyushAI chat'}
         className="aero-pill-primary aero-shimmer group relative flex items-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-white shadow-orb transition-transform hover:scale-105"
       >
-        <span className="absolute inset-x-3 top-1 h-2 rounded-full bg-white/35 blur-[1px]" />
+        <span className="absolute inset-x-3 top-1 h-2 rounded-full bg-white/40 blur-[1px]" />
         {isOpen ? <X className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
         <span>{isOpen ? 'Close' : 'PiyushAI'}</span>
       </button>

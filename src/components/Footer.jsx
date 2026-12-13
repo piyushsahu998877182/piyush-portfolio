@@ -7,15 +7,20 @@ export default function Footer() {
 
   return (
     <footer className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-      <div className="aero-glass flex flex-col items-center justify-between gap-4 rounded-2xl px-6 py-5 sm:flex-row">
-        <div className="text-center sm:text-left">
-          <p className="text-sm font-bold text-slate-900">
-            {PROFILE.name}{' '}
-            <span className="font-normal text-slate-500">· {PROFILE.location}</span>
-          </p>
-          <p className="mt-0.5 text-xs text-slate-600">
-            © {year} {PROFILE.name}. Crafted with React, Tailwind &amp; Frutiger Aero Minimalism.
-          </p>
+      <div className="aero-glass-strong flex flex-col items-center justify-between gap-4 rounded-full px-6 py-4 sm:flex-row">
+        <div className="flex items-center gap-3 text-center sm:text-left">
+          <span className="font-display text-stroke-aero hidden text-lg font-extrabold sm:inline-block">
+            {PROFILE.initials}
+          </span>
+          <div>
+            <p className="font-display text-sm font-extrabold text-slate-900">
+              {PROFILE.name}{' '}
+              <span className="font-sans font-normal text-slate-500">· {PROFILE.location}</span>
+            </p>
+            <p className="text-xs text-slate-600">
+              © {year} {PROFILE.name}. Crafted in Frutiger Aero Minimalism.
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -24,7 +29,7 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/90 bg-white/80 text-slate-700 shadow-sm transition hover:text-indigo-700"
+            className="aero-glass inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:-translate-y-0.5 hover:text-indigo-700"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -33,14 +38,14 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/90 bg-white/80 text-slate-700 shadow-sm transition hover:text-cyan-700"
+            className="aero-glass inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:-translate-y-0.5 hover:text-cyan-700"
           >
             <Linkedin className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
             aria-label="Email"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/90 bg-white/80 text-slate-700 shadow-sm transition hover:text-violet-700"
+            className="aero-glass inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:-translate-y-0.5 hover:text-violet-700"
           >
             <Mail className="h-4 w-4" />
           </a>

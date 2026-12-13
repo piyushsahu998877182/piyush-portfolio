@@ -67,21 +67,31 @@ export default function Contact() {
   )}`;
 
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24">
+    <section id="contact" className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.45 }}
+        className="relative"
       >
+        {/* Giant Translucent Outlined Section Watermark */}
+        <div
+          aria-hidden="true"
+          className="font-display text-watermark-stroke pointer-events-none absolute -top-8 right-0 -z-10 select-none text-[6.5rem] font-extrabold leading-none sm:-top-10 sm:text-[9.5rem]"
+        >
+          04
+        </div>
+
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-200/90 bg-cyan-100/60 px-3 py-1 font-mono text-xs font-semibold text-cyan-900">
+            <span className="aero-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-900">
               <Mail className="h-3.5 w-3.5 text-cyan-600" />
-              04 · CONTACT &amp; HIRING
+              04 · Contact &amp; Hiring
             </span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Let&apos;s build something impactful
+            <h2 className="font-display group mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              Get in{' '}
+              <span className="text-stroke-aero-bold inline-block uppercase">Touch</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-600">
@@ -90,18 +100,20 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+        <div className="mt-9 grid gap-6 lg:grid-cols-12">
           {/* Direct Contact Card */}
-          <div className="aero-glass-strong flex flex-col justify-between rounded-3xl p-6 sm:p-7 lg:col-span-5">
+          <div className="aero-glass-strong flex flex-col justify-between rounded-[2rem] p-6 sm:p-7 lg:col-span-5">
             <div>
-              <h3 className="text-lg font-extrabold text-slate-900">Direct Channels</h3>
+              <h3 className="font-display text-lg font-extrabold text-slate-900">
+                Direct Channels
+              </h3>
               <p className="mt-1.5 text-sm text-slate-600">
                 Fastest ways to reach {PROFILE.name} in {PROFILE.location}.
               </p>
 
               <div className="mt-6 space-y-3">
                 {/* Email */}
-                <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/85 bg-white/75 px-4 py-3 shadow-sm">
+                <div className="aero-glass flex items-center justify-between gap-2 rounded-2xl px-4 py-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
                       <Mail className="h-4 w-4" />
@@ -122,7 +134,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => handleCopy(PROFILE.email, 'email')}
                     aria-label="Copy email address"
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 transition hover:text-indigo-700"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white/90 text-slate-600 shadow-sm transition hover:text-indigo-700"
                   >
                     {copiedField === 'email' ? (
                       <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -133,7 +145,7 @@ export default function Contact() {
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/85 bg-white/75 px-4 py-3 shadow-sm">
+                <div className="aero-glass flex items-center justify-between gap-2 rounded-2xl px-4 py-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-700">
                       <Phone className="h-4 w-4" />
@@ -154,7 +166,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => handleCopy(PROFILE.phone, 'phone')}
                     aria-label="Copy phone number"
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 transition hover:text-cyan-700"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/90 bg-white/90 text-slate-600 shadow-sm transition hover:text-cyan-700"
                   >
                     {copiedField === 'phone' ? (
                       <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -165,7 +177,7 @@ export default function Contact() {
                 </div>
 
                 {/* Location */}
-                <div className="flex items-center gap-3 rounded-2xl border border-white/85 bg-white/75 px-4 py-3 shadow-sm">
+                <div className="aero-glass flex items-center gap-3 rounded-2xl px-4 py-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
                     <MapPin className="h-4 w-4" />
                   </span>
@@ -182,12 +194,12 @@ export default function Contact() {
             </div>
 
             {/* Social + Resume Buttons */}
-            <div className="mt-6 flex flex-wrap gap-2.5 border-t border-white/75 pt-5">
+            <div className="mt-6 flex flex-wrap gap-2.5 border-t border-white/80 pt-5">
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/90 bg-white/85 px-3.5 py-2.5 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-white hover:text-indigo-700"
+                className="aero-glass inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-bold text-slate-800 transition hover:-translate-y-0.5 hover:text-indigo-700"
               >
                 <Github className="h-4 w-4" />
                 GitHub
@@ -196,7 +208,7 @@ export default function Contact() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/90 bg-white/85 px-3.5 py-2.5 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-white hover:text-cyan-700"
+                className="aero-glass inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-bold text-slate-800 transition hover:-translate-y-0.5 hover:text-cyan-700"
               >
                 <Linkedin className="h-4 w-4" />
                 LinkedIn
@@ -204,7 +216,7 @@ export default function Contact() {
               <a
                 href={PROFILE.resumePath}
                 download="Piyush_Sahu_Resume.pdf"
-                className="aero-pill-primary inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5 sm:w-auto sm:flex-1"
+                className="aero-pill-primary aero-shimmer inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-white transition hover:-translate-y-0.5 sm:w-auto sm:flex-1"
               >
                 <Download className="h-4 w-4" />
                 Resume
@@ -215,9 +227,9 @@ export default function Contact() {
           {/* Interactive Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="aero-glass-strong rounded-3xl p-6 sm:p-7 lg:col-span-7"
+            className="aero-glass-strong rounded-[2rem] p-6 sm:p-7 lg:col-span-7"
           >
-            <h3 className="text-lg font-extrabold text-slate-900">Send a Message</h3>
+            <h3 className="font-display text-lg font-extrabold text-slate-900">Send a Message</h3>
             <p className="mt-1 text-sm text-slate-600">
               Inquiries are stored securely via the API &amp; Supabase so nothing gets missed.
             </p>
@@ -237,7 +249,7 @@ export default function Contact() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Alex Rivera"
-                  className="mt-1.5 w-full rounded-xl border border-white/90 bg-white/80 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-200/70"
+                  className="mt-1.5 w-full rounded-2xl border border-white/95 bg-white/85 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-300/60"
                 />
               </div>
 
@@ -255,7 +267,7 @@ export default function Contact() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="alex@company.com"
-                  className="mt-1.5 w-full rounded-xl border border-white/90 bg-white/80 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-200/70"
+                  className="mt-1.5 w-full rounded-2xl border border-white/95 bg-white/85 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-300/60"
                 />
               </div>
             </div>
@@ -273,7 +285,7 @@ export default function Contact() {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Full-Stack / AI Internship Opportunity"
-                className="mt-1.5 w-full rounded-xl border border-white/90 bg-white/80 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-200/70"
+                className="mt-1.5 w-full rounded-2xl border border-white/95 bg-white/85 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-300/60"
               />
             </div>
 
@@ -291,19 +303,19 @@ export default function Contact() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Tell Piyush about the role, team, or project..."
-                className="mt-1.5 w-full resize-none rounded-xl border border-white/90 bg-white/80 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-200/70"
+                className="mt-1.5 w-full resize-none rounded-2xl border border-white/95 bg-white/85 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-300/60"
               />
             </div>
 
             {status.type !== 'idle' && (
               <div
                 role="status"
-                className={`mt-4 flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
+                className={`mt-4 flex items-start gap-2 rounded-2xl border px-3.5 py-2.5 text-xs font-medium ${
                   status.type === 'success'
-                    ? 'border-emerald-200 bg-emerald-50/90 text-emerald-800'
+                    ? 'border-emerald-200 bg-emerald-50/95 text-emerald-800'
                     : status.type === 'error'
-                      ? 'border-rose-200 bg-rose-50/90 text-rose-800'
-                      : 'border-cyan-200 bg-cyan-50/90 text-cyan-900'
+                      ? 'border-rose-200 bg-rose-50/95 text-rose-800'
+                      : 'border-cyan-200 bg-cyan-50/95 text-cyan-900'
                 }`}
               >
                 {status.type === 'success' && (
@@ -323,7 +335,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status.type === 'loading'}
-                className="aero-pill-primary aero-shimmer inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 disabled:opacity-60"
+                className="aero-pill-primary aero-shimmer inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {status.type === 'loading' ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -335,7 +347,7 @@ export default function Contact() {
 
               <a
                 href={mailtoHref}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/90 bg-white/80 px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-white hover:text-indigo-700"
+                className="aero-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:text-indigo-700"
               >
                 <Mail className="h-3.5 w-3.5" />
                 Open in Email
